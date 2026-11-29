@@ -1,0 +1,52 @@
+# 複製為 config.yaml 後修改。所有路徑都可用正斜線。
+storage:
+  sessions_dir: "D:/MeetingScribe/sessions"
+  ram_audio_limit_mb: 4096       # 不保留錄音檔時：錄音只存在記憶體（16 kHz 單聲道），所有聲道合計上限
+
+asr:
+  backend: faster_whisper        # faster_whisper | hf_whisper
+  realtime_model: large-v3-turbo
+  final_model: breeze-asr-25
+  model_dir: "D:/MeetingScribe/models"
+  language: zh
+  compute_type: int8_float16
+  device: cuda                   # cuda | cpu
+  glossary: []                   # 每次錄製都會套用的術語（預設不套用任何術語）
+  glossary_presets:              # 可選術語集：在設定頁「術語集」下拉選單選擇，可自行增刪
+    醫學影像: [PET/CT, SPECT, FDG, PSMA, SUVmax, TRODAT]
+  hallucination_blacklist:
+    - "字幕由Amara.org社群提供"
+    - "請不吝點贊 訂閱 轉發 打賞支持明鏡與點點欄目"
+
+vad:
+  min_silence_ms: 600
+  max_segment_s: 15
+  partial_interval_s: 1.5
+
+output:
+  dir: "D:/MeetingNotes"         # UI 可覆寫，並記住上次選擇
+  export_srt: false
+  archive_dir: "D:/MeetingNotes/歸檔"   # 歸檔到 {archive_dir}/{年}/{月}/，並維護 會議索引.md
+
+vision:
+  enabled: false                 # UI 開始錄製時可勾選覆寫
+  frame_fps: 1
+  ocr: true
+  record_video: false
+
+diarization:
+  enabled: true
+  hf_token: ""                   # 需先在 huggingface.co 接受模型使用條款；建議留空，改放在 hf_token_file
+  hf_token_file: "hftoken.txt"   # 相對於專案根目錄；兩者皆無則略過說話者分離
+  model: "pyannote/speaker-diarization-community-1"   # pyannote 4.x 預設；也可用 pyannote/speaker-diarization-3.1
+
+summarize:
+  enabled: false                 # 預設不產生摘要；設定頁可逐場勾選
+  ollama_url: "http://localhost:11434"   # 只允許本機
+  model: "qwen3.5:latest"
+  chunk_chars: 6000              # 長逐字稿分段大小（字）
+  num_ctx: 16384
+
+server:
+  host: 127.0.0.1
+  port: 8765

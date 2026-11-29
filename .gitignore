@@ -1,0 +1,13 @@
+# 機密與個人設定
+hftoken.txt
+config.yaml
+
+# 環境
+.venv/
+.uv-python/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 執行產物
+logs/

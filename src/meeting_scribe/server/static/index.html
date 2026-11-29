@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<meta name="robots" content="noindex">
+<title>Meeting Scribe</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <span id="dot" class="dot" title="連線狀態"></span>
+  <h1 id="title">Meeting Scribe</h1>
+  <span id="elapsed" class="elapsed"></span>
+</header>
+
+<section id="idle" class="idle" hidden>
+  <p>目前沒有在錄製。</p>
+  <p class="muted">在電腦上開始錄製後，字幕會自動出現在這裡。</p>
+</section>
+
+<section id="live">
+  <div class="captions">
+    <div class="caption" data-ch="system"><div class="who" id="who-system">對方</div><div class="text" id="cap-system"></div></div>
+    <div class="caption" data-ch="mic"><div class="who">我</div><div class="text" id="cap-mic"></div></div>
+  </div>
+  <div class="history-bar">
+    <input id="search" type="search" placeholder="搜尋歷史字幕" autocomplete="off">
+  </div>
+  <ol id="history" class="history"></ol>
+  <button id="latest" class="latest" hidden>↓ 回到最新</button>
+</section>
+
+<nav class="actions">
+  <button id="mark">⭐ 標記重點</button>
+  <button id="snap">📸 擷取畫面</button>
+</nav>
+
+<div id="toast" class="toast" hidden></div>
+<div id="viewer" class="viewer" hidden><img id="viewer-img" alt="投影片"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
